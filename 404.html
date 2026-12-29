@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found | BalanceMed</title>
+  <script>
+    (function () {
+      var path = window.location.pathname;
+      var normalized = path.replace(/\\/+$/, "") || "/";
+      var known = ["/", "/order/", "/order-product/", "/cookie-policy/", "/privacy-policy/", "/terms/", "/author/"];
+      if (known.indexOf(normalized + (normalized === "/" ? "" : "/")) !== -1 ||
+          known.indexOf(normalized) !== -1) return;
+      var base = window.location.pathname.indexOf("/" + window.location.pathname.split("/")[1] + "/") === 0
+        ? "/" + window.location.pathname.split("/")[1] + "/"
+        : "/";
+      // For GitHub project pages the first path segment is the repository base.
+      // On a custom domain, use the site root.
+      var isProjectPages = /\\.github\\.io$/i.test(window.location.hostname);
+      if (!isProjectPages) base = "/";
+      window.location.replace(base + "?" + window.location.search.slice(1) + window.location.hash);
+    })();
+  </script>
+</head>
+<body>
+  <p>Page not found. <a href="./">Return to BalanceMed</a>.</p>
+</body>
+</html>
